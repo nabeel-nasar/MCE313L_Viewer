@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- PDF.js CDN (works reliably on GitHub Pages & mobile) -->
+  <!-- PDF.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     tailwind.config = {
@@ -21,22 +21,9 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            navy: {
-              800: '#1e3a8a',
-              900: '#1e40af',
-              950: '#172554',
-            },
-            skyblue: {
-              400: '#38bdf8',
-              500: '#3b82f6',
-              600: '#2563eb',
-            },
-            warmorange: {
-              100: '#ffedd5',
-              400: '#fb923c',
-              500: '#f97316',
-              600: '#ea580c',
-            }
+            navy: { 800: '#1e3a8a', 900: '#1e40af', 950: '#172554' },
+            skyblue: { 400: '#38bdf8', 500: '#3b82f6', 600: '#2563eb' },
+            warmorange: { 100: '#ffedd5', 400: '#fb923c', 500: '#f97316', 600: '#ea580c' }
           }
         }
       }
@@ -66,16 +53,12 @@
       border-color: #1e40af !important;
       box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.25);
     }
-    canvas {
-      display: block;
-      max-width: 100%;
-      height: auto;
-    }
+    canvas { display: block; max-width: 100%; height: auto; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
 
-  <!-- Header / Navigation (Same Template as index.html) -->
+  <!-- Header / Navigation -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <div class="flex items-center space-x-3.5 min-w-0">
@@ -85,7 +68,7 @@
         <div class="truncate">
           <span class="text-xs font-bold uppercase tracking-wider text-warmorange-600">Department of Mechanical Engineering</span>
           <h1 class="text-lg font-bold text-slate-900 leading-none tracking-tight mt-0.5 truncate">MCE226L / ISM216L Project Guide</h1>
-          <p class="text-xs text-navy-900 font-medium mt-0.5 truncate">Interactive 12-Page Document &amp; Slide Viewer</p>
+          <p class="text-xs text-navy-900 font-medium mt-0.5 truncate">Multi-Part PDF &amp; Slide Viewer (Parts 1–3)</p>
         </div>
       </div>
 
@@ -99,8 +82,8 @@
             <i class="fa-solid fa-file-lines mr-1.5 text-warmorange-500"></i>All Pages
           </button>
         </div>
-        <a id="download-pdf-btn" href="slides.pdf" download class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-warmorange-500 hover:bg-warmorange-600 text-white shadow-sm transition-all flex items-center gap-1.5">
-          <i class="fa-solid fa-download"></i>Download PDF
+        <a id="download-pdf-btn" href="slides_1.pdf" download class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-warmorange-500 hover:bg-warmorange-600 text-white shadow-sm transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-download"></i><span id="download-label">Download Part 1</span>
         </a>
       </div>
     </div>
@@ -111,6 +94,13 @@
 
     <!-- Viewer Control Bar -->
     <div class="card-white rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Part Switcher -->
+      <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button onclick="switchPart(0)" id="part-btn-0" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-navy-900 text-white shadow-sm transition">Part 1</button>
+        <button onclick="switchPart(1)" id="part-btn-1" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-white transition">Part 2</button>
+        <button onclick="switchPart(2)" id="part-btn-2" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-white transition">Part 3</button>
+      </div>
+
       <!-- Page Navigation -->
       <div class="flex items-center gap-2">
         <button onclick="prevPage()" id="btn-prev" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 transition">
@@ -118,8 +108,8 @@
         </button>
         <div class="flex items-center gap-1.5 text-xs font-mono text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1">
           <span>Page</span>
-          <input id="page-input" type="number" min="1" max="12" value="1" onchange="goToPage(parseInt(this.value))" class="w-10 text-center bg-white border border-slate-300 rounded text-xs font-semibold py-0.5 focus:outline-none focus:border-navy-900">
-          <span>/ <span id="page-count">12</span></span>
+          <input id="page-input" type="number" min="1" max="1" value="1" onchange="goToPage(parseInt(this.value))" class="w-10 text-center bg-white border border-slate-300 rounded text-xs font-semibold py-0.5 focus:outline-none focus:border-navy-900">
+          <span>/ <span id="page-count">1</span></span>
         </div>
         <button onclick="nextPage()" id="btn-next" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 transition">
           Next<i class="fa-solid fa-chevron-right ml-1"></i>
@@ -138,7 +128,6 @@
         <button onclick="toggleFullscreen()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs flex items-center justify-center transition" title="Fullscreen">
           <i class="fa-solid fa-expand"></i>
         </button>
-        <!-- Mobile Mode Switch -->
         <button onclick="setViewMode(viewMode === 'slide' ? 'scroll' : 'slide')" class="md:hidden px-2.5 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold">
           <span id="mobile-mode-label">All Pages</span>
         </button>
@@ -149,26 +138,24 @@
     <div id="status-banner" class="card-white rounded-2xl p-6 text-center hidden">
       <i class="fa-solid fa-file-pdf text-4xl text-warmorange-500 mb-3"></i>
       <h2 id="status-title" class="text-base font-bold text-slate-900 mb-1">Loading PDF...</h2>
-      <p id="status-msg" class="text-xs text-slate-600 mb-4">Looking for <code>slides.pdf</code> in your repository root.</p>
+      <p id="status-msg" class="text-xs text-slate-600 mb-4"></p>
       <label class="inline-flex items-center gap-2 px-4 py-2 bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold rounded-xl cursor-pointer transition">
         <i class="fa-solid fa-folder-open"></i> Open Local PDF to Preview
         <input type="file" accept="application/pdf" class="hidden" onchange="loadLocalFile(event)">
       </label>
     </div>
 
-    <!-- SLIDE VIEW (Single Page) -->
+    <!-- SLIDE VIEW -->
     <div id="slide-view" class="space-y-4">
       <div id="slide-stage" class="card-white rounded-2xl p-4 sm:p-6 flex items-center justify-center min-h-[420px] overflow-auto">
         <canvas id="pdf-canvas" class="rounded-lg shadow-lg border border-slate-200"></canvas>
       </div>
-
-      <!-- Thumbnail Strip -->
       <div class="card-white rounded-2xl p-3">
         <div id="thumb-strip" class="flex gap-3 overflow-x-auto pb-1"></div>
       </div>
     </div>
 
-    <!-- SCROLL VIEW (All 12 Pages Stacked) -->
+    <!-- SCROLL VIEW -->
     <div id="scroll-view" class="hidden space-y-6"></div>
 
   </main>
@@ -178,11 +165,16 @@
   </footer>
 
   <script>
-    // Set this to match your PDF filename in GitHub
-    const PDF_URL = 'slides.pdf';
+    // Update filenames here if your repo uses a subfolder (e.g. 'pdfs/slides_1.pdf')
+    const PDF_PARTS = [
+      { label: 'Part 1', file: 'slides_1.pdf' },
+      { label: 'Part 2', file: 'slides_2.pdf' },
+      { label: 'Part 3', file: 'slides_3.pdf' }
+    ];
 
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
+    let activePartIndex = 0;
     let pdfDoc = null;
     let currentPage = 1;
     let totalPages = 0;
@@ -190,13 +182,32 @@
     let viewMode = 'slide';
     let renderTask = null;
 
+    function updatePartButtons() {
+      PDF_PARTS.forEach((p, idx) => {
+        const btn = document.getElementById(`part-btn-${idx}`);
+        btn.className = idx === activePartIndex
+          ? 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-navy-900 text-white shadow-sm transition'
+          : 'px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-white transition';
+      });
+      const dl = document.getElementById('download-pdf-btn');
+      dl.href = PDF_PARTS[activePartIndex].file;
+      dl.download = PDF_PARTS[activePartIndex].file;
+      document.getElementById('download-label').textContent = `Download ${PDF_PARTS[activePartIndex].label}`;
+    }
+
+    async function switchPart(index) {
+      activePartIndex = index;
+      updatePartButtons();
+      await initPdf(PDF_PARTS[index].file);
+    }
+
     async function initPdf(source) {
       const banner = document.getElementById('status-banner');
       const title = document.getElementById('status-title');
       const msg = document.getElementById('status-msg');
       banner.classList.remove('hidden');
-      title.textContent = 'Loading PDF...';
-      msg.innerHTML = 'Rendering pages from <code>' + (typeof source === 'string' ? source : 'local file') + '</code>';
+      title.textContent = `Loading ${PDF_PARTS[activePartIndex].label}...`;
+      msg.innerHTML = `Fetching <code>${typeof source === 'string' ? source : 'local file'}</code>`;
 
       try {
         pdfDoc = await pdfjsLib.getDocument(source).promise;
@@ -209,8 +220,8 @@
         buildThumbnails();
         if (viewMode === 'scroll') renderAllPages();
       } catch (err) {
-        title.textContent = 'Could not find slides.pdf';
-        msg.innerHTML = 'Place your 12-page PDF in the same GitHub folder as <code>index.html</code> and name it <code>slides.pdf</code> (or pick it below to preview locally).';
+        title.textContent = `Could not load ${PDF_PARTS[activePartIndex].file}`;
+        msg.innerHTML = `Make sure <code>${PDF_PARTS[activePartIndex].file}</code> is in the same folder as <code>index.html</code> (or select it locally below).`;
       }
     }
 
@@ -218,8 +229,9 @@
       const file = event.target.files[0];
       if (!file) return;
       const url = URL.createObjectURL(file);
-      document.getElementById('download-pdf-btn').href = url;
-      document.getElementById('download-pdf-btn').download = file.name;
+      const dl = document.getElementById('download-pdf-btn');
+      dl.href = url;
+      dl.download = file.name;
       initPdf(url);
     }
 
@@ -242,7 +254,6 @@
       renderTask = page.render({ canvasContext: ctx, viewport: viewport });
       try { await renderTask.promise; } catch (_) {}
 
-      // Highlight active thumbnail
       document.querySelectorAll('[data-thumb]').forEach(el => {
         el.classList.toggle('thumb-active', parseInt(el.dataset.thumb) === currentPage);
       });
@@ -283,7 +294,7 @@
 
         const badge = document.createElement('span');
         badge.className = 'text-xs font-mono font-semibold text-navy-900 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full self-start';
-        badge.textContent = `Page ${i} of ${totalPages}`;
+        badge.textContent = `${PDF_PARTS[activePartIndex].label} · Page ${i} of ${totalPages}`;
 
         const canvas = document.createElement('canvas');
         canvas.className = 'rounded-lg shadow border border-slate-200';
@@ -348,7 +359,8 @@
       if (e.key === 'ArrowRight') nextPage();
     });
 
-    initPdf(PDF_URL);
+    updatePartButtons();
+    initPdf(PDF_PARTS[0].file);
   </script>
 </body>
 </html>
