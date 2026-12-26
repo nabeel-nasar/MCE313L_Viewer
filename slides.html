@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>Lab 1: Introduction to Engineering Measurements — MCE 313L</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-hover: #0353e9;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Oscilloscope instrument surface (Carbon Gray 100 dark screen) */
+      --scope-bg: #161616;
+      --scope-grid: #393939;
+      --scope-axis: #6f6f6f;
+      --scope-trace: #42be65;
+      --scope-trace-secondary: #78a9ff;
+      --scope-text: #f4f4f4;
+      --scope-muted: #c6c6c6;
+
+      /* Resistor EIA pigment bands */
+      --resistor-body: #e5d3b3;
+      --resistor-lead: #8d8d8d;
+      --band-black: #161616;
+      --band-brown: #6e3b1e;
+      --band-red: #da1e28;
+      --band-orange: #ff832b;
+      --band-yellow: #f1c21b;
+      --band-green: #198038;
+      --band-blue: #0f62fe;
+      --band-violet: #6929c4;
+      --band-gray: #6f6f6f;
+      --band-white: #ffffff;
+      --band-gold: #b28600;
+      --band-silver: #a8a8a8;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* Semantic */
+      --positive: #198038;
+      --warning: #b28600;
+      --focus: #0f62fe;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+    }
+    .helper {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header / Masthead */
+    .lab-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .lab-header h1 {
+      font-size: var(--display-size);
+      margin-top: var(--space-xs);
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      align-items: center;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 400;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* Buttons (Carbon: square, 40px inline / 48px standalone, extra right pad) */
+    button {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      cursor: pointer;
+      border: 0;
+      border-radius: 0;
+      height: 40px;
+      min-height: 40px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-compact {
+      height: 36px;
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+
+    /* Notification banner */
+    .notice {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .notice--success { border-left-color: var(--positive); }
+    .notice--error { border-left-color: var(--error); }
+
+    /* Telemetry / Key-figure strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile.is-indicated {
+      border-bottom: var(--indicator);
+    }
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 1.875rem;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Index Navigation Tabs */
+    .index-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: var(--space-xs);
+    }
+    .index-link {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      background: transparent;
+      padding: var(--space-sm) var(--space-md);
+      height: 44px;
+      min-height: 44px;
+      border-bottom: 2px solid transparent;
+    }
+    .index-link:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .index-link.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Flat gray layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    /* Sections */
+    .lab-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .section-head h2 {
+      font-size: var(--headline-size);
+    }
+
+    /* Asymmetric workbench splits */
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Inputs & Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      height: 40px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      padding: 0 var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .layer input[type="text"],
+    .layer input[type="number"],
+    .layer select,
+    .layer textarea {
+      background: var(--background);
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    textarea {
+      height: auto;
+      min-height: 76px;
+      padding: var(--space-sm) var(--space-md);
+      resize: vertical;
+    }
+    input.mono-input {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+    input.is-invalid {
+      border-bottom-color: var(--error);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Tables (Carbon: gray 20 header, zebra gray 10, no vertical lines, right-aligned mono nums) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .carbon-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+    .carbon-table thead th.num,
+    .carbon-table tbody td.num {
+      text-align: right;
+    }
+    .carbon-table tbody tr {
+      border-bottom: var(--rule);
+    }
+    .carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .carbon-table tbody tr.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .carbon-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: middle;
+    }
+    .carbon-table td input,
+    .carbon-table td select {
+      height: 34px;
+      font-size: 0.875rem;
+      padding: 0 var(--space-sm);
+      background: var(--background);
+    }
+    .carbon-table td input.num-in {
+      text-align: right;
+      font-family: var(--font-label);
+    }
+
+    /* Status indicators */
+    .status-ok {
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .status-warn {
+      color: var(--warning);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .status-err {
+      color: var(--error);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    /* Resistor visual & band palette */
+    .resistor-stage {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .resistor-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+    .swatch-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1px solid var(--outline);
+      vertical-align: middle;
+      margin-right: var(--space-xs);
+    }
+    .band-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+    }
+
+    /* Oscilloscope screen */
+    .scope-frame {
+      background: var(--scope-bg);
+      color: var(--scope-text);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .scope-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--scope-muted);
+      border-bottom: 1px solid var(--scope-grid);
+      padding-bottom: var(--space-xs);
+    }
+    .scope-svg-wrap {
+      width: 100%;
+      min-height: 300px;
+      position: relative;
+    }
+    .scope-svg {
+      width: 100%;
+      height: 300px;
+      display: block;
+    }
+    .scope-readouts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: var(--space-sm);
+      border-top: 1px solid var(--scope-grid);
+      padding-top: var(--space-sm);
+    }
+    .scope-metric-val {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      color: var(--scope-trace);
+    }
+
+    /* Ohm's Law Chart Container */
+    .chart-panel {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      position: relative;
+      container-type: inline-size;
+    }
+    .chart-wrap {
+      width: 100%;
+      min-height: 340px;
+      position: relative;
+    }
+    .ohm-chart-svg {
+      width: 100%;
+      height: 340px;
+      display: block;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+    }
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--background);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-1);
+      border: var(--rule);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: none;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    /* Sample Calculation Box */
+    .calc-box {
+      background: var(--background);
+      border-left: var(--indicator);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .calc-equation {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+
+    /* Circuit schematic */
+    .circuit-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+    .circuit-svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    /* Footer */
+    .lab-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+    }
+
+    /* Responsive adjustments */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 460px) {
+      .slider-pair { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-7-5, .split-5-7, .split-8-4 { grid-template-columns: 1fr; }
+      .lab-header { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      body { padding: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Header -->
+    <header class="lab-header">
+      <div>
+        <span class="label">MCE 313L · Engineering Measurements Lab · Dept. of Mechanical Engineering</span>
+        <h1 class="headline">Lab 1: <strong>Introduction to Engineering Measurements</strong></h1>
+        <div class="meta-strip">
+          <span class="tag">Instructor: Nabeel Nasar</span>
+          <span class="helper">Interactive DMM, Resistor Code, Oscilloscope &amp; Ohm's Law Workbench</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-secondary" onclick="loadSamplePreset()">Load Sample Lab Run</button>
+        <button type="button" class="btn-primary" onclick="exportLabCsv()">Export CSV Report</button>
+        <button type="button" class="btn-danger-ghost" id="btn-reset-all" onclick="handleResetAll(this)">Clear to Blank Sheet</button>
+      </div>
+    </header>
+
+    <!-- Status Notice -->
+    <div class="notice" id="status-notice" role="status" aria-live="polite">
+      <span id="status-notice-text">Loaded with a reference sample lab dataset (470 &Omega; circuit). Edit any cell for your own bench measurements or click <strong>Clear to Blank Sheet</strong>.</span>
+      <span class="mono" id="save-indicator">State synced</span>
+    </div>
+
+    <!-- Live Summary Strip -->
+    <section aria-label="Lab Progress and Calculated Telemetry">
+      <div class="kpi-grid">
+        <div class="kpi-tile is-indicated">
+          <span class="label">Tables Populated</span>
+          <div class="key-value" id="kpi-completion">0 / 5</div>
+          <span class="helper" id="kpi-completion-sub">Tables 1-1 through 1-5</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Bench Mean Error</span>
+          <div class="key-value" id="kpi-avg-error">—</div>
+          <span class="helper">Tables 1-1 to 1-3 DMM deviation</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Scope Waveform</span>
+          <div class="key-value" id="kpi-scope">1.00 kHz</div>
+          <span class="helper" id="kpi-scope-sub">Vpk 2.50 V · 2.0 div</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Ohm's Law R slope</span>
+          <div class="key-value" id="kpi-r-slope">—</div>
+          <span class="helper" id="kpi-r-squared">Linear fit R&sup2; = —</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Jump Navigation -->
+    <nav class="index-bar" aria-label="Lab Sections">
+      <button type="button" class="index-link is-active" data-target="sec-group" onclick="jumpToSection('sec-group', this)">Group Info</button>
+      <button type="button" class="index-link" data-target="sec-resistors" onclick="jumpToSection('sec-resistors', this)">1.1 Resistors (1-1)</button>
+      <button type="button" class="index-link" data-target="sec-capacitors" onclick="jumpToSection('sec-capacitors', this)">1.2 Capacitors (1-2)</button>
+      <button type="button" class="index-link" data-target="sec-dc" onclick="jumpToSection('sec-dc', this)">1.3 DC Supply (1-3)</button>
+      <button type="button" class="index-link" data-target="sec-scope" onclick="jumpToSection('sec-scope', this)">1.4 Scope &amp; FG (1-4)</button>
+      <button type="button" class="index-link" data-target="sec-ohms" onclick="jumpToSection('sec-ohms', this)">2. Ohm's Law (1-5)</button>
+    </nav>
+
+    <!-- Submission / Group Details -->
+    <section class="lab-section" id="sec-group">
+      <div class="section-head">
+        <h2 class="headline">Submitted By <strong>Group &amp; Student Roster</strong></h2>
+        <span class="label">Cover Sheet Record</span>
+      </div>
+      <div class="layer">
+        <div class="form-row" style="margin-bottom: var(--space-md);">
+          <div class="field" style="max-width: 220px;">
+            <label for="group-number">Group Number</label>
+            <input type="text" id="group-number" oninput="updateGroupField('groupNumber', this.value)" placeholder="e.g. Group 04">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="carbon-table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">#</th>
+                <th>Student Name</th>
+                <th>Student ID</th>
+              </tr>
+            </thead>
+            <tbody id="roster-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.1 Resistors -->
+    <section class="lab-section" id="sec-resistors">
+      <div class="section-head">
+        <h2 class="headline">1.1 Resistor Color Code &amp; <strong>DMM Measurement</strong></h2>
+        <span class="label">Table 1-1 · 3 Resistors</span>
+      </div>
+      <div class="split-5-7">
+        <!-- Interactive Figure 1 Decoder -->
+        <div class="layer card-wrapper">
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">Figure 1: Interactive 4-Band Color Decoder</h3>
+          <p class="helper" style="margin-bottom: var(--space-md);">Select the 4 painted bands (SparkFun EIA standard) to compute the true nominal resistance and tolerance band, then apply it directly to Table 1-1.</p>
+          <div class="resistor-stage">
+            <svg class="resistor-svg" viewBox="0 0 440 120" role="img" aria-label="4-band resistor color diagram">
+              <line x1="10" y1="60" x2="95" y2="60" stroke="var(--resistor-lead)" stroke-width="6"/>
+              <line x1="345" y1="60" x2="430" y2="60" stroke="var(--resistor-lead)" stroke-width="6"/>
+              <path d="M95,28 C95,20 125,20 135,28 L305,28 C315,20 345,20 345,28 L345,92 C345,100 315,100 305,92 L135,92 C125,100 95,100 95,92 Z" fill="var(--resistor-body)" stroke="var(--outline)" stroke-width="1.5"/>
+              <rect id="svg-band-1" x="128" y="24" width="20" height="72" fill="var(--band-yellow)"/>
+              <rect id="svg-band-2" x="172" y="28" width="20" height="64" fill="var(--band-violet)"/>
+              <rect id="svg-band-3" x="216" y="28" width="20" height="64" fill="var(--band-brown)"/>
+              <rect id="svg-band-4" x="294" y="24" width="20" height="72" fill="var(--band-gold)"/>
+              <text x="138" y="16" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">1st</text>
+              <text x="182" y="16" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">2nd</text>
+              <text x="226" y="16" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Mult</text>
+              <text x="304" y="16" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Tol</text>
+            </svg>
+            <div class="band-readout">
+              <div>
+                <span class="label">Decoded True Value</span>
+                <div class="mono" style="font-size: 1.25rem; font-weight: 500;" id="decoded-r-val">470 &Omega; &plusmn;5%</div>
+              </div>
+              <div>
+                <span class="label">Accepted Range</span>
+                <div class="mono" style="font-size: 0.9375rem;" id="decoded-r-range">446.5 – 493.5 &Omega;</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top: var(--space-md);">
+            <div class="field">
+              <label for="band-1">Band 1 (1st Digit)</label>
+              <select id="band-1" onchange="updateResistorDecoder()"></select>
+            </div>
+            <div class="field">
+              <label for="band-2">Band 2 (2nd Digit)</label>
+              <select id="band-2" onchange="updateResistorDecoder()"></select>
+            </div>
+            <div class="field">
+              <label for="band-3">Band 3 (Multiplier)</label>
+              <select id="band-3" onchange="updateResistorDecoder()"></select>
+            </div>
+            <div class="field">
+              <label for="band-4">Band 4 (Tolerance)</label>
+              <select id="band-4" onchange="updateResistorDecoder()"></select>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-top: var(--space-md);">
+            <div class="field">
+              <label for="apply-resistor-row">Target Table 1-1 Row</label>
+              <select id="apply-resistor-row">
+                <option value="0">Resistor 1</option>
+                <option value="1">Resistor 2</option>
+                <option value="2">Resistor 3</option>
+              </select>
+            </div>
+            <button type="button" class="btn-primary" onclick="applyDecodedResistor()">Apply to Table 1-1</button>
+          </div>
+        </div>
+
+        <!-- Table 1-1 -->
+        <div class="layer">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-sm);">
+            <h3 class="subhead">Table 1-1: Resistor Measurement Table</h3>
+            <span class="label">DMM &Omega; Mode</span>
+          </div>
+          <p class="helper" style="margin-bottom: var(--space-md);">Enter the decoded true value and Digital Multimeter reading (in &Omega;) for each of the 3 resistors. Percentage error and tolerance check calculate automatically.</p>
+          <div class="table-wrap">
+            <table class="carbon-table">
+              <thead>
+                <tr>
+                  <th style="width: 48px;">#</th>
+                  <th>Color Code / Note</th>
+                  <th class="num">True Value (&Omega;)</th>
+                  <th class="num">Tol (&plusmn;%)</th>
+                  <th class="num">Measured (&Omega;)</th>
+                  <th class="num">% Error</th>
+                  <th>Spec</th>
+                </tr>
+              </thead>
+              <tbody id="table-1-1-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.2 Capacitors -->
+    <section class="lab-section" id="sec-capacitors">
+      <div class="section-head">
+        <h2 class="headline">1.2 Capacitor <strong>DMM Measurement</strong></h2>
+        <span class="label">Table 1-2 · 3 Capacitors</span>
+      </div>
+      <div class="split-5-7">
+        <div class="layer">
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">3-Digit EIA Capacitor Code Helper</h3>
+          <p class="helper" style="margin-bottom: var(--space-md);">Ceramic and film capacitors commonly carry a 3-digit code (two significant digits + power-of-10 multiplier in picofarads, e.g., <code>104</code> = 10 &times; 10<sup>4</sup> pF = 100 nF).</p>
+          <div class="form-row">
+            <div class="field">
+              <label for="cap-code-input">3-Digit Body Code</label>
+              <input type="text" class="mono-input" id="cap-code-input" maxlength="3" value="104" oninput="decodeCapCode(this.value)">
+            </div>
+            <div class="field">
+              <label for="apply-cap-row">Target Table 1-2 Row</label>
+              <select id="apply-cap-row">
+                <option value="0">Capacitor 1</option>
+                <option value="1">Capacitor 2</option>
+                <option value="2">Capacitor 3</option>
+              </select>
+            </div>
+            <button type="button" class="btn-secondary" onclick="applyDecodedCap()">Apply to Table 1-2</button>
+          </div>
+          <div class="calc-box" style="margin-top: var(--space-md);">
+            <span class="label">Decoded Nominal Capacitance</span>
+            <div class="mono" style="font-size: 1.125rem;" id="cap-code-result">100 nF (0.100 &mu;F / 100,000 pF)</div>
+          </div>
+        </div>
+
+        <div class="layer">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-sm);">
+            <h3 class="subhead">Table 1-2: Capacitor Measurement Table</h3>
+            <span class="label">DMM Capacitance Mode</span>
+          </div>
+          <p class="helper" style="margin-bottom: var(--space-md);">Record the labeled true value and DMM measured capacitance in your chosen unit (pF, nF, or &mu;F).</p>
+          <div class="table-wrap">
+            <table class="carbon-table">
+              <thead>
+                <tr>
+                  <th style="width: 48px;">#</th>
+                  <th>Unit</th>
+                  <th class="num">True Value</th>
+                  <th class="num">Measured Value</th>
+                  <th class="num">% Error</th>
+                </tr>
+              </thead>
+              <tbody id="table-1-2-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.3 DC Power Supply -->
+    <section class="lab-section" id="sec-dc">
+      <div class="section-head">
+        <h2 class="headline">1.3 DC Power Supply &amp; <strong>DMM Range Setting</strong></h2>
+        <span class="label">Table 1-3 · Range Resolution Lab</span>
+      </div>
+      <div class="split-5-7">
+        <div class="layer">
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">DMM Range &amp; Resolution Explorer</h3>
+          <p class="helper" style="margin-bottom: var(--space-md);">Experiment with how a 3&frac12;-digit (2000-count) multimeter responds when measuring a DC power supply across manual ranges.</p>
+          <div class="form-row">
+            <div class="field">
+              <label for="dmm-sim-v">Supply Setting (V)</label>
+              <input type="number" class="mono-input" id="dmm-sim-v" step="0.01" min="0" max="60" value="5.00" oninput="updateDmmRangeSim()">
+            </div>
+            <div class="field">
+              <label for="dmm-sim-range">DMM Manual Range</label>
+              <select id="dmm-sim-range" onchange="updateDmmRangeSim()">
+                <option value="0.2">200 mV (0.1 mV res)</option>
+                <option value="2">2 V (1 mV res)</option>
+                <option value="20" selected>20 V (10 mV res)</option>
+                <option value="200">200 V (100 mV res)</option>
+                <option value="600">600 V (1 V res)</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-box" style="margin-top: var(--space-md);">
+            <span class="label">Simulated DMM Display Readout</span>
+            <div class="key-value" id="dmm-sim-readout">5.00 V</div>
+            <span class="helper" id="dmm-sim-note">Optimal range: maximum resolution without overload.</span>
+          </div>
+        </div>
+
+        <div class="layer">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-sm);">
+            <h3 class="subhead">Table 1-3: DC Power Supply Measurement Table</h3>
+            <span class="label">DC Volts Mode</span>
+          </div>
+          <p class="helper" style="margin-bottom: var(--space-md);">Record the power supply setpoint, DMM range used, and measured DC voltage.</p>
+          <div class="table-wrap">
+            <table class="carbon-table">
+              <thead>
+                <tr>
+                  <th style="width: 48px;">#</th>
+                  <th>DMM Range</th>
+                  <th class="num">DC Power Supply (V)</th>
+                  <th class="num">Measured Value (V)</th>
+                  <th class="num">% Error</th>
+                </tr>
+              </thead>
+              <tbody id="table-1-3-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.4 Function Generator & Oscilloscope -->
+    <section class="lab-section" id="sec-scope">
+      <div class="section-head">
+        <h2 class="headline">1.4 Function Generator &amp; <strong>Oscilloscope Bench</strong></h2>
+        <span class="label">Table 1-4 · Waveform Timebase &amp; Gain</span>
+      </div>
+      <div class="split-7-5">
+        <!-- Live Oscilloscope Screen -->
+        <div class="scope-frame">
+          <div class="scope-topbar">
+            <span>CH1: <strong id="scope-ch-label" style="color: var(--scope-trace);">1.00 V/div</strong></span>
+            <span>TIMEBASE: <strong id="scope-tb-label" style="color: var(--scope-text);">500 &mu;s/div</strong></span>
+            <span>COUPLING: <strong id="scope-coupling-label">DC</strong></span>
+            <span>10 &times; 8 DIV GRATICULE</span>
+          </div>
+          <div class="scope-svg-wrap">
+            <svg class="scope-svg" id="scope-svg" viewBox="0 0 600 320" preserveAspectRatio="none" role="img" aria-label="Oscilloscope waveform graticule">
+              <!-- Graticule injected by JS -->
+            </svg>
+          </div>
+          <div class="scope-readouts">
+            <div>
+              <span class="label" style="color: var(--scope-muted);">Period T (from div)</span>
+              <div class="scope-metric-val" id="scope-period-out">1.00 ms</div>
+            </div>
+            <div>
+              <span class="label" style="color: var(--scope-muted);">Frequency f = 1/T</span>
+              <div class="scope-metric-val" id="scope-freq-out">1.00 kHz</div>
+            </div>
+            <div>
+              <span class="label" style="color: var(--scope-muted);">Amplitude (Vpk)</span>
+              <div class="scope-metric-val" id="scope-amp-out">2.50 V</div>
+            </div>
+            <div>
+              <span class="label" style="color: var(--scope-muted);">Peak-to-Peak (Vpp)</span>
+              <div class="scope-metric-val" id="scope-vpp-out">5.00 V</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls + Table 1-4 -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="layer card-wrapper">
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Function Generator &amp; Scope Controls</h3>
+
+            <div class="form-row" style="margin-bottom: var(--space-sm);">
+              <div class="field">
+                <label for="fg-wave">Waveform</label>
+                <select id="fg-wave" onchange="updateScopeFromControls()">
+                  <option value="sine">Sine</option>
+                  <option value="square">Square</option>
+                  <option value="triangle">Triangle</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="scope-coupling">Coupling</label>
+                <select id="scope-coupling" onchange="updateScopeFromControls()">
+                  <option value="DC">DC (Includes Offset)</option>
+                  <option value="AC">AC (Blocks DC Offset)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom: var(--space-sm);">
+              <label for="fg-freq-num">Frequency (Hz): 100 – 10,000 Hz</label>
+              <div class="slider-pair">
+                <input type="range" id="fg-freq-slider" min="100" max="10000" step="50" value="1000" oninput="syncFgFreqFromSlider(this.value)">
+                <input type="number" class="mono-input" id="fg-freq-num" min="100" max="10000" step="50" value="1000" oninput="syncFgFreqFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom: var(--space-sm);">
+              <label for="fg-amp-num">Amplitude Vpk (V): 0.2 – 10.0 V</label>
+              <div class="slider-pair">
+                <input type="range" id="fg-amp-slider" min="0.2" max="10" step="0.1" value="2.5" oninput="syncFgAmpFromSlider(this.value)">
+                <input type="number" class="mono-input" id="fg-amp-num" min="0.2" max="10" step="0.1" value="2.5" oninput="syncFgAmpFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom: var(--space-sm);">
+              <label for="fg-offset-num">DC Offset (V): -5.0 – +5.0 V</label>
+              <div class="slider-pair">
+                <input type="range" id="fg-offset-slider" min="-5" max="5" step="0.2" value="0" oninput="syncFgOffsetFromSlider(this.value)">
+                <input type="number" class="mono-input" id="fg-offset-num" min="-5" max="5" step="0.2" value="0" oninput="syncFgOffsetFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-top: var(--space-sm);">
+              <div class="field">
+                <label for="scope-timebase">Time Scale (s/div)</label>
+                <select id="scope-timebase" onchange="updateScopeFromControls()">
+                  <option value="0.00005">50 &mu;s/div</option>
+                  <option value="0.0001">100 &mu;s/div</option>
+                  <option value="0.0002">200 &mu;s/div</option>
+                  <option value="0.0005" selected>500 &mu;s/div</option>
+                  <option value="0.001">1 ms/div</option>
+                  <option value="0.002">2 ms/div</option>
+                  <option value="0.005">5 ms/div</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="scope-vdiv">Voltage Scale (V/div)</label>
+                <select id="scope-vdiv" onchange="updateScopeFromControls()">
+                  <option value="0.5">0.5 V/div</option>
+                  <option value="1" selected>1.0 V/div</option>
+                  <option value="2">2.0 V/div</option>
+                  <option value="5">5.0 V/div</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-md);">
+              <button type="button" class="btn-primary" onclick="captureScopeToTable()">Capture Scope Reading to Table 1-4</button>
+            </div>
+          </div>
+
+          <div class="layer">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-sm);">
+              <h3 class="subhead">Table 1-4: Function Generator Table</h3>
+              <span class="label">FG vs Scope</span>
+            </div>
+            <div class="table-wrap">
+              <table class="carbon-table">
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th class="num">Function Generator</th>
+                    <th class="num">Measured Value</th>
+                    <th class="num">% Diff</th>
+                  </tr>
+                </thead>
+                <tbody id="table-1-4-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Confirmation of Ohm's Law -->
+    <section class="lab-section" id="sec-ohms">
+      <div class="section-head">
+        <h2 class="headline">2. Confirmation of <strong>Ohm's Law</strong></h2>
+        <span class="label">NI ELVIS III · Table 1-5 &amp; Linear Slope Analysis</span>
+      </div>
+
+      <!-- Circuit Diagram & NI ELVIS III Sweep Control -->
+      <div class="split-5-7">
+        <div class="circuit-box">
+          <span class="label" style="margin-bottom: var(--space-xs);">Figure 2: Single Resistor Circuit (NI ELVIS III)</span>
+          <svg class="circuit-svg" viewBox="0 0 500 220" role="img" aria-label="Single resistor circuit with NI ELVIS III variable power supply, ammeter in series, and voltmeter across resistor">
+            <!-- Main loop wires -->
+            <polyline points="90,65 90,40 220,40" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+            <polyline points="260,40 410,40 410,80" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+            <polyline points="410,145 410,185 90,185 90,125" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+
+            <!-- Variable Power Supply -->
+            <circle cx="90" cy="95" r="30" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="90" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">VPS</text>
+            <text x="90" y="106" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary)" id="circuit-vs-label">1–10 V</text>
+            <text x="64" y="62" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--on-surface)">+</text>
+            <text x="64" y="138" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--on-surface)">-</text>
+            <text x="90" y="205" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">NI ELVIS III Variable Supply</text>
+
+            <!-- Ammeter (Series) -->
+            <circle cx="240" cy="40" r="20" fill="var(--background)" stroke="var(--data-3)" stroke-width="2"/>
+            <text x="240" y="44" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="var(--data-3)">A</text>
+            <text x="240" y="14" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)" id="circuit-ir-label">IR (mA)</text>
+
+            <!-- Resistor -->
+            <polyline points="410,80 398,88 422,98 398,108 422,118 398,128 422,138 410,145" fill="none" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <text x="372" y="116" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)" id="circuit-r-label">R</text>
+
+            <!-- Voltmeter in parallel -->
+            <polyline points="410,65 462,65 462,92" fill="none" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polyline points="410,160 462,160 462,132" fill="none" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="462" cy="112" r="20" fill="var(--background)" stroke="var(--data-2)" stroke-width="2"/>
+            <text x="462" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="var(--data-2)">V</text>
+            <text x="462" y="180" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface-variant)">VR (V)</text>
+          </svg>
+        </div>
+
+        <div class="layer">
+          <h3 class="subhead" style="margin-bottom: var(--space-xs);">2.1 Variable Power Supply Sweep &amp; Sample Calculation</h3>
+          <p class="helper" style="margin-bottom: var(--space-md);">Enter your measured current <strong>I<sub>R</sub> (mA)</strong> for each voltage step 1–10 V in Table 1-5 below, or simulate an NI ELVIS III sweep for a standard resistor to verify the workflow.</p>
+
+          <div class="form-row" style="margin-bottom: var(--space-md);">
+            <div class="field">
+              <label for="sim-resistor-ohms">Simulate Sweep Resistor (&Omega;)</label>
+              <select id="sim-resistor-ohms">
+                <option value="220">220 &Omega;</option>
+                <option value="470" selected>470 &Omega;</option>
+                <option value="1000">1,000 &Omega; (1 k&Omega;)</option>
+                <option value="2200">2,200 &Omega; (2.2 k&Omega;)</option>
+              </select>
+            </div>
+            <button type="button" class="btn-secondary" onclick="simulateOhmsSweep()">Run Simulated Sweep</button>
+          </div>
+
+          <div class="form-row" style="margin-bottom: var(--space-sm);">
+            <div class="field">
+              <label for="sample-calc-select">Sample Calculation Reading (Table 1-5)</label>
+              <select id="sample-calc-select" onchange="setSelectedOhmsRow(this.value)">
+                <option value="0">Reading 1 (VR = 1 V)</option>
+                <option value="1">Reading 2 (VR = 2 V)</option>
+                <option value="2">Reading 3 (VR = 3 V)</option>
+                <option value="3">Reading 4 (VR = 4 V)</option>
+                <option value="4" selected>Reading 5 (VR = 5 V)</option>
+                <option value="5">Reading 6 (VR = 6 V)</option>
+                <option value="6">Reading 7 (VR = 7 V)</option>
+                <option value="7">Reading 8 (VR = 8 V)</option>
+                <option value="8">Reading 9 (VR = 9 V)</option>
+                <option value="9">Reading 10 (VR = 10 V)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-box">
+            <span class="label">2.1 Sample Calculation (for selected reading)</span>
+            <div class="calc-equation" id="sample-calc-output">
+              R = V_R / I_R = 5 V / 10.64 mA = 5 V / 0.01064 A = 469.92 &Omega;
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table 1-5 -->
+      <div class="layer">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-sm); gap: var(--space-sm);">
+          <h3 class="subhead">Table 1-5: Resistor, Voltage and Current Values</h3>
+          <span class="label">Click any row to highlight &amp; preview sample calculation</span>
+        </div>
+        <div class="table-wrap">
+          <table class="carbon-table">
+            <thead>
+              <tr>
+                <th>Reading</th>
+                <th class="num">V<sub>R</sub> (V)</th>
+                <th class="num" style="min-width: 150px;">I<sub>R</sub> (mA)</th>
+                <th class="num">I<sub>R</sub> (A)</th>
+                <th class="num">R = V<sub>R</sub> / I<sub>R</sub> (&Omega;)</th>
+              </tr>
+            </thead>
+            <tbody id="table-1-5-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2.2 Plot VR vs IR + Slope Resistance -->
+      <div class="split-8-4">
+        <div class="chart-panel">
+          <h3 class="subhead">2.2 Resistor Voltage (V<sub>R</sub>) vs. Current (I<sub>R</sub>)</h3>
+          <span class="label" style="margin-top: var(--space-xs);">V<sub>R</sub> in Volts (y-axis) vs. I<sub>R</sub> in mA (x-axis) · Least-squares linear fit</span>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span>Linear Fit (Slope = R<sub>slope</sub>)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--on-surface);"></span>Measured Points (V<sub>R</sub>, I<sub>R</sub>)</span>
+          </div>
+          <div class="chart-wrap">
+            <svg class="ohm-chart-svg" id="ohm-chart-svg" viewBox="0 0 680 340" role="img" aria-label="Scatter plot of resistor voltage versus current with linear regression line">
+              <!-- Rendered dynamically -->
+            </svg>
+            <div class="chart-tooltip" id="ohm-chart-tooltip"></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="kpi-tile is-indicated">
+            <span class="label">2.2 R slope (in &Omega;)</span>
+            <div class="key-value" id="slope-r-value">—</div>
+            <span class="helper" id="slope-equation-text">Regression: V<sub>R</sub> = m &middot; I<sub>R</sub> + b</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="label">Mean Pointwise R</span>
+            <div class="key-value" id="mean-r-value">—</div>
+            <span class="helper" id="std-r-text">Std Dev: —</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="label">Coefficient of Determination (R&sup2;)</span>
+            <div class="key-value" id="r2-value">—</div>
+            <span class="helper" id="linearity-verdict">Enter at least 2 current readings.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3 Questions & Discussion -->
+      <div class="layer">
+        <h3 class="subhead" style="margin-bottom: var(--space-xs);">2.3 Linearity &amp; Ohm's Law Confirmation</h3>
+        <p class="helper" style="margin-bottom: var(--space-md);">Review the automated regression verdict from your plotted data and record your written lab conclusion below.</p>
+        <div class="notice" id="ohms-auto-verdict" style="margin-bottom: var(--space-md); background: var(--background);">
+          <span id="ohms-auto-verdict-text">Waiting for at least 2 valid readings in Table 1-5 to evaluate linearity.</span>
+        </div>
+        <div class="field">
+          <label for="ohms-conclusion">Lab Report Answer (2.3 — Is V<sub>R</sub> vs. I<sub>R</sub> linear? Does it confirm Ohm's Law?)</label>
+          <textarea id="ohms-conclusion" oninput="updateConclusionText(this.value)" placeholder="Write your conclusion based on R slope, R-squared, and constant resistance behavior..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lab-footer">
+      <span>Source: Lab 1 — Introduction to Engineering Measurements (MCE 313L, Dept. of Mechanical Engineering, Instructor: Nabeel Nasar). Resistor EIA 4-band standard per SparkFun reference.</span>
+      <span class="mono">State persists via Gemini Notebook App API</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       Reference Tables (All strings in backtick template literals)
+       ========================================================================= */
+    const COLOR_BANDS = [
+      { id: `black`,  name: `Black`,  digit: 0, mult: 1,         multLabel: `×1 Ω`,     tol: null, cssVar: `var(--band-black)` },
+      { id: `brown`,  name: `Brown`,  digit: 1, mult: 10,        multLabel: `×10 Ω`,    tol: 1,    cssVar: `var(--band-brown)` },
+      { id: `red`,    name: `Red`,    digit: 2, mult: 100,       multLabel: `×100 Ω`,   tol: 2,    cssVar: `var(--band-red)` },
+      { id: `orange`, name: `Orange`, digit: 3, mult: 1000,      multLabel: `×1 kΩ`,    tol: null, cssVar: `var(--band-orange)` },
+      { id: `yellow`, name: `Yellow`, digit: 4, mult: 10000,     multLabel: `×10 kΩ`,   tol: null, cssVar: `var(--band-yellow)` },
+      { id: `green`,  name: `Green`,  digit: 5, mult: 100000,    multLabel: `×100 kΩ`,  tol: 0.5,  cssVar: `var(--band-green)` },
+      { id: `blue`,   name: `Blue`,   digit: 6, mult: 1000000,   multLabel: `×1 MΩ`,    tol: 0.25, cssVar: `var(--band-blue)` },
+      { id: `violet`, name: `Violet`, digit: 7, mult: 10000000,  multLabel: `×10 MΩ`,   tol: 0.1,  cssVar: `var(--band-violet)` },
+      { id: `gray`,   name: `Gray`,   digit: 8, mult: null,      multLabel: ``,         tol: 0.05, cssVar: `var(--band-gray)` },
+      { id: `white`,  name: `White`,  digit: 9, mult: null,      multLabel: ``,         tol: null, cssVar: `var(--band-white)` },
+      { id: `gold`,   name: `Gold`,   digit: null, mult: 0.1,    multLabel: `×0.1 Ω`,   tol: 5,    cssVar: `var(--band-gold)` },
+      { id: `silver`, name: `Silver`, digit: null, mult: 0.01,   multLabel: `×0.01 Ω`,  tol: 10,   cssVar: `var(--band-silver)` }
+    ];
+
+    function getSamplePresetState() {
+      return {
+        groupNumber: `Group 01`,
+        roster: [
+          { name: ``, id: `` },
+          { name: ``, id: `` },
+          { name: ``, id: `` }
+        ],
+        decoder: { b1: `yellow`, b2: `violet`, b3: `brown`, b4: `gold` },
+        resistors: [
+          { note: `Yellow-Violet-Brown-Gold`, trueVal: `470`, tol: `5`, measured: `468.5` },
+          { note: `Brown-Black-Red-Gold`, trueVal: `1000`, tol: `5`, measured: `994.0` },
+          { note: `Red-Red-Brown-Gold`, trueVal: `220`, tol: `5`, measured: `221.4` }
+        ],
+        capacitors: [
+          { unit: `nF`, trueVal: `100`, measured: `98.4` },
+          { unit: `uF`, trueVal: `10`, measured: `10.3` },
+          { unit: `nF`, trueVal: `47`, measured: `46.2` }
+        ],
+        dcSupply: [
+          { range: `20 V`, supplyVal: `5.00`, measured: `5.01` },
+          { range: `20 V`, supplyVal: `12.00`, measured: `11.98` }
+        ],
+        scope: {
+          wave: `sine`,
+          freq: 1000,
+          amp: 2.5,
+          offset: 0,
+          timebase: 0.0005,
+          vdiv: 1,
+          coupling: `DC`
+        },
+        table14: {
+          freqSet: `1000`,
+          freqMeas: `1000.0`,
+          ampSet: `2.50`,
+          ampMeas: `2.50`
+        },
+        ohmsSelectedRow: 4,
+        ohmsCurrents: [`2.13`, `4.26`, `6.38`, `8.51`, `10.64`, `12.77`, `14.89`, `17.02`, `19.15`, `21.28`],
+        conclusion: `Yes. The plotted VR vs. IR curve follows a straight line through the origin (R² > 0.999) with a constant slope resistance near 470 Ω, confirming Ohm's Law (V = I · R).`
+      };
+    }
+
+    function getBlankState() {
+      return {
+        groupNumber: ``,
+        roster: [
+          { name: ``, id: `` },
+          { name: ``, id: `` },
+          { name: ``, id: `` }
+        ],
+        decoder: { b1: `yellow`, b2: `violet`, b3: `brown`, b4: `gold` },
+        resistors: [
+          { note: ``, trueVal: ``, tol: `5`, measured: `` },
+          { note: ``, trueVal: ``, tol: `5`, measured: `` },
+          { note: ``, trueVal: ``, tol: `5`, measured: `` }
+        ],
+        capacitors: [
+          { unit: `nF`, trueVal: ``, measured: `` },
+          { unit: `uF`, trueVal: ``, measured: `` },
+          { unit: `nF`, trueVal: ``, measured: `` }
+        ],
+        dcSupply: [
+          { range: `20 V`, supplyVal: ``, measured: `` },
+          { range: `20 V`, supplyVal: ``, measured: `` }
+        ],
+        scope: {
+          wave: `sine`,
+          freq: 1000,
+          amp: 2.5,
+          offset: 0,
+          timebase: 0.0005,
+          vdiv: 1,
+          coupling: `DC`
+        },
+        table14: {
+          freqSet: ``,
+          freqMeas: ``,
+          ampSet: ``,
+          ampMeas: ``
+        },
+        ohmsSelectedRow: 4,
+        ohmsCurrents: [``, ``, ``, ``, ``, ``, ``, ``, ``, ``],
+        conclusion: ``
+      };
+    }
+
+    let appState = getSamplePresetState();
+    let saveTimer = null;
+
+    /* =========================================================================
+       Persistence Helpers (Gemini Notebook App API)
+       ========================================================================= */
+    async function saveState() {
+      const indicator = document.getElementById(`save-indicator`);
+      if (indicator) indicator.textContent = `Saving…`;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        if (indicator) indicator.textContent = `Saved`;
+      } catch (err) {
+        if (indicator) indicator.textContent = `Local session`;
+      }
+    }
+
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveState, 220);
+    }
+
+    /* =========================================================================
+       Utility Formatters
+       ========================================================================= */
+    function formatOhms(val) {
+      if (!isFinite(val)) return `—`;
+      if (val >= 1e6) return `${(val / 1e6).toFixed(2)} MΩ`;
+      if (val >= 1e3) return `${(val / 1e3).toFixed(2)} kΩ`;
+      return `${val.toFixed(2)} Ω`;
+    }
+
+    function formatFreq(hz) {
+      if (!isFinite(hz)) return `—`;
+      if (hz >= 1000) return `${(hz / 1000).toFixed(2)} kHz`;
+      return `${hz.toFixed(1)} Hz`;
+    }
+
+    function formatPeriod(sec) {
+      if (!isFinite(sec) || sec <= 0) return `—`;
+      if (sec < 0.001) return `${(sec * 1e6).toFixed(1)} µs`;
+      return `${(sec * 1e3).toFixed(2)} ms`;
+    }
+
+    function calcPctError(trueV, measV) {
+      const t = parseFloat(trueV);
+      const m = parseFloat(measV);
+      if (!isFinite(t) || !isFinite(m) || t === 0) return null;
+      return (Math.abs(m - t) / Math.abs(t)) * 100;
+    }
+
+    /* =========================================================================
+       Navigation & Global Actions (Hoisted function declarations)
+       ========================================================================= */
+    function jumpToSection(sectionId, btnEl) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      const links = document.querySelectorAll(`.index-link`);
+      links.forEach(function (el) {
+        el.classList.remove(`is-active`);
+      });
+      if (btnEl) btnEl.classList.add(`is-active`);
+    }
+
+    function loadSamplePreset() {
+      appState = getSamplePresetState();
+      renderAll();
+      scheduleSave();
+      setNotice(`Loaded sample 470 Ω lab dataset. Edit any measurement directly.`, `notice--success`);
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to clear all`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Clear to Blank Sheet`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Clear to Blank Sheet`;
+      appState = getBlankState();
+      renderAll();
+      scheduleSave();
+      setNotice(`Cleared to blank Lab 1 worksheet. Ready for your bench measurements.`, ``);
+    }
+
+    function setNotice(msg, variantClass) {
+      const box = document.getElementById(`status-notice`);
+      const txt = document.getElementById(`status-notice-text`);
+      if (!box || !txt) return;
+      box.className = `notice${variantClass ? ` ` + variantClass : ``}`;
+      txt.textContent = msg;
+    }
+
+    function exportLabCsv() {
+      const lines = [];
+      lines.push(`MCE 313L Lab 1: Introduction to Engineering Measurements`);
+      lines.push(`Group,${appState.groupNumber || ``}`);
+      appState.roster.forEach(function (r, idx) {
+        lines.push(`Student ${idx + 1},"${(r.name || ``).replace(/"/g, `""`)}","${(r.id || ``).replace(/"/g, `""`)}"`);
+      });
+      lines.push(``);
+      lines.push(`Table 1-1 Resistor Measurements`);
+      lines.push(`#,Color Code / Note,True Value (Ohms),Tolerance (%),Measured Value (Ohms),% Error`);
+      appState.resistors.forEach(function (r, i) {
+        const err = calcPctError(r.trueVal, r.measured);
+        lines.push(`${i + 1},"${(r.note || ``).replace(/"/g, `""`)}",${r.trueVal || ``},${r.tol || ``},${r.measured || ``},${err !== null ? err.toFixed(2) : ``}`);
+      });
+      lines.push(``);
+      lines.push(`Table 1-2 Capacitor Measurements`);
+      lines.push(`#,Unit,True Value,Measured Value,% Error`);
+      appState.capacitors.forEach(function (c, i) {
+        const err = calcPctError(c.trueVal, c.measured);
+        lines.push(`${i + 1},${c.unit},${c.trueVal || ``},${c.measured || ``},${err !== null ? err.toFixed(2) : ``}`);
+      });
+      lines.push(``);
+      lines.push(`Table 1-3 DC Power Supply Measurements`);
+      lines.push(`#,DMM Range,DC Power Supply Value (V),Measured Value (V),% Error`);
+      appState.dcSupply.forEach(function (d, i) {
+        const err = calcPctError(d.supplyVal, d.measured);
+        lines.push(`${i + 1},${d.range},${d.supplyVal || ``},${d.measured || ``},${err !== null ? err.toFixed(2) : ``}`);
+      });
+      lines.push(``);
+      lines.push(`Table 1-4 Function Generator & Oscilloscope`);
+      lines.push(`Parameter,Function Generator Setting,Measured Value,% Diff`);
+      const fErr = calcPctError(appState.table14.freqSet, appState.table14.freqMeas);
+      const aErr = calcPctError(appState.table14.ampSet, appState.table14.ampMeas);
+      lines.push(`Frequency (Hz),${appState.table14.freqSet || ``},${appState.table14.freqMeas || ``},${fErr !== null ? fErr.toFixed(2) : ``}`);
+      lines.push(`Amplitude (Vpk),${appState.table14.ampSet || ``},${appState.table14.ampMeas || ``},${aErr !== null ? aErr.toFixed(2) : ``}`);
+      lines.push(``);
+      lines.push(`Table 1-5 Confirmation of Ohm's Law`);
+      lines.push(`VR (V),IR (mA),IR (A),R = VR/IR (Ohms)`);
+      for (let i = 0; i < 10; i++) {
+        const v = i + 1;
+        const mA = parseFloat(appState.ohmsCurrents[i]);
+        const amps = isFinite(mA) && mA > 0 ? (mA / 1000) : null;
+        const r = amps !== null ? (v / amps) : null;
+        lines.push(`${v},${appState.ohmsCurrents[i] || ``},${amps !== null ? amps.toFixed(5) : ``},${r !== null ? r.toFixed(2) : ``}`);
+      }
+      const reg = computeOhmsRegression();
+      lines.push(`R_slope (Ohms),${reg ? reg.rSlope.toFixed(2) : ``}`);
+      lines.push(`R_squared,${reg ? reg.r2.toFixed(5) : ``}`);
+      lines.push(`2.3 Conclusion,"${(appState.conclusion || ``).replace(/"/g, `""`)}"`);
+
+      const csvContent = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `MCE313L_Lab1_Measurements.csv`
+        });
+        setNotice(`Exported MCE313L_Lab1_Measurements.csv.`, `notice--success`);
+      } else {
+        setNotice(`CSV generated in memory (download API available in Gemini Notebook host).`, ``);
+      }
+    }
+
+    /* =========================================================================
+       Group Roster
+       ========================================================================= */
+    function updateGroupField(key, val) {
+      appState[key] = val;
+      scheduleSave();
+    }
+
+    function updateRoster(idx, field, val) {
+      if (!appState.roster[idx]) return;
+      appState.roster[idx][field] = val;
+      scheduleSave();
+    }
+
+    function renderRoster() {
+      const groupEl = document.getElementById(`group-number`);
+      if (groupEl) groupEl.value = appState.groupNumber || ``;
+
+      const tbody = document.getElementById(`roster-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = appState.roster.map(function (row, i) {
+        return `<tr>
+          <td class="mono">${i + 1}</td>
+          <td><input type="text" aria-label="Student ${i + 1} Name" value="${escapeAttr(row.name)}" oninput="updateRoster(${i}, 'name', this.value)" placeholder="Full Name"></td>
+          <td><input type="text" class="mono-input" aria-label="Student ${i + 1} ID" value="${escapeAttr(row.id)}" oninput="updateRoster(${i}, 'id', this.value)" placeholder="ID Number"></td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function escapeAttr(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+
+    /* =========================================================================
+       1.1 Resistor Color Code Decoder & Table 1-1
+       ========================================================================= */
+    function populateBandSelects() {
+      const b1 = document.getElementById(`band-1`);
+      const b2 = document.getElementById(`band-2`);
+      const b3 = document.getElementById(`band-3`);
+      const b4 = document.getElementById(`band-4`);
+      if (!b1 || !b2 || !b3 || !b4) return;
+
+      b1.innerHTML = COLOR_BANDS.filter(function (c) { return c.digit !== null && c.digit !== 0; })
+        .map(function (c) { return `<option value="${c.id}">${c.name} (${c.digit})</option>`; }).join(``);
+      b2.innerHTML = COLOR_BANDS.filter(function (c) { return c.digit !== null; })
+        .map(function (c) { return `<option value="${c.id}">${c.name} (${c.digit})</option>`; }).join(``);
+      b3.innerHTML = COLOR_BANDS.filter(function (c) { return c.mult !== null; })
+        .map(function (c) { return `<option value="${c.id}">${c.name} (${c.multLabel})</option>`; }).join(``);
+      b4.innerHTML = COLOR_BANDS.filter(function (c) { return c.tol !== null; })
+        .map(function (c) { return `<option value="${c.id}">${c.name} (±${c.tol}%)</option>`; }).join(``);
+    }
+
+    function getBandObj(id) {
+      return COLOR_BANDS.find(function (c) { return c.id === id; }) || COLOR_BANDS[1];
+    }
+
+    function updateResistorDecoder() {
+      const b1El = document.getElementById(`band-1`);
+      const b2El = document.getElementById(`band-2`);
+      const b3El = document.getElementById(`band-3`);
+      const b4El = document.getElementById(`band-4`);
+      if (!b1El || !b2El || !b3El || !b4El) return;
+
+      appState.decoder = {
+        b1: b1El.value,
+        b2: b2El.value,
+        b3: b3El.value,
+        b4: b4El.value
+      };
+      renderDecoderVisual();
+      scheduleSave();
+    }
+
+    function renderDecoderVisual() {
+      const d = appState.decoder;
+      const b1El = document.getElementById(`band-1`);
+      const b2El = document.getElementById(`band-2`);
+      const b3El = document.getElementById(`band-3`);
+      const b4El = document.getElementById(`band-4`);
+      if (b1El) b1El.value = d.b1;
+      if (b2El) b2El.value = d.b2;
+      if (b3El) b3El.value = d.b3;
+      if (b4El) b4El.value = d.b4;
+
+      const c1 = getBandObj(d.b1);
+      const c2 = getBandObj(d.b2);
+      const c3 = getBandObj(d.b3);
+      const c4 = getBandObj(d.b4);
+
+      const s1 = document.getElementById(`svg-band-1`);
+      const s2 = document.getElementById(`svg-band-2`);
+      const s3 = document.getElementById(`svg-band-3`);
+      const s4 = document.getElementById(`svg-band-4`);
+      if (s1) s1.setAttribute(`fill`, c1.cssVar);
+      if (s2) s2.setAttribute(`fill`, c2.cssVar);
+      if (s3) s3.setAttribute(`fill`, c3.cssVar);
+      if (s4) s4.setAttribute(`fill`, c4.cssVar);
+
+      const ohms = ((c1.digit * 10) + c2.digit) * c3.mult;
+      const tol = c4.tol || 5;
+      const low = ohms * (1 - tol / 100);
+      const high = ohms * (1 + tol / 100);
+
+      const valEl = document.getElementById(`decoded-r-val`);
+      const rngEl = document.getElementById(`decoded-r-range`);
+      if (valEl) valEl.textContent = `${formatOhms(ohms)} ±${tol}%`;
+      if (rngEl) rngEl.textContent = `${formatOhms(low)} – ${formatOhms(high)}`;
+    }
+
+    function applyDecodedResistor() {
+      const rowSel = document.getElementById(`apply-resistor-row`);
+      if (!rowSel) return;
+      const idx = parseInt(rowSel.value, 10);
+      const d = appState.decoder;
+      const c1 = getBandObj(d.b1);
+      const c2 = getBandObj(d.b2);
+      const c3 = getBandObj(d.b3);
+      const c4 = getBandObj(d.b4);
+      const ohms = ((c1.digit * 10) + c2.digit) * c3.mult;
+
+      appState.resistors[idx].note = `${c1.name}-${c2.name}-${c3.name}-${c4.name}`;
+      appState.resistors[idx].trueVal = String(Number(ohms.toFixed(2)));
+      appState.resistors[idx].tol = String(c4.tol || 5);
+      renderTable11();
+      updateTelemetry();
+      scheduleSave();
+      setNotice(`Applied ${appState.resistors[idx].note} (${formatOhms(ohms)}) to Table 1-1 Row ${idx + 1}.`, `notice--success`);
+    }
+
+    function updateResistorRow(idx, field, val) {
+      if (!appState.resistors[idx]) return;
+      appState.resistors[idx][field] = val;
+      renderTable11CellsOnly(idx);
+      updateTelemetry();
+      scheduleSave();
+    }
+
+    function renderTable11CellsOnly(idx) {
+      const row = appState.resistors[idx];
+      const errEl = document.getElementById(`r-err-${idx}`);
+      const specEl = document.getElementById(`r-spec-${idx}`);
+      if (!errEl || !specEl) return;
+      const err = calcPctError(row.trueVal, row.measured);
+      const tol = parseFloat(row.tol);
+      if (err === null) {
+        errEl.textContent = `—`;
+        specEl.innerHTML = `<span class="helper">Pending</span>`;
+      } else {
+        errEl.textContent = `${err.toFixed(2)}%`;
+        if (isFinite(tol) && err <= tol) {
+          specEl.innerHTML = `<span class="status-ok">PASS</span>`;
+        } else {
+          specEl.innerHTML = `<span class="status-err">OUT</span>`;
+        }
+      }
+    }
+
+    function renderTable11() {
+      const tbody = document.getElementById(`table-1-1-body`);
+      if (!tbody) return;
+      tbody.innerHTML = appState.resistors.map(function (r, idx) {
+        return `<tr>
+          <td class="mono">${idx + 1}</td>
+          <td><input type="text" aria-label="Resistor ${idx + 1} Color Code" value="${escapeAttr(r.note)}" oninput="updateResistorRow(${idx}, 'note', this.value)" placeholder="Color bands"></td>
+          <td class="num"><input type="number" step="any" class="num-in" aria-label="Resistor ${idx + 1} True Value" value="${escapeAttr(r.trueVal)}" oninput="updateResistorRow(${idx}, 'trueVal', this.value)" placeholder="Ω"></td>
+          <td class="num"><input type="number" step="any" class="num-in" aria-label="Resistor ${idx + 1} Tolerance" value="${escapeAttr(r.tol)}" oninput="updateResistorRow(${idx}, 'tol', this.value)" placeholder="5"></td>
+          <td class="num"><input type="number" step="any" class="num-in" aria-label="Resistor ${idx + 1} Measured Value" value="${escapeAttr(r.measured)}" oninput="updateResistorRow(${idx}, 'measured', this.value)" placeholder="Ω"></td>
+          <td class="num mono" id="r-err-${idx}">—</td>
+          <td id="r-spec-${idx}"><span class="helper">Pending</span></td>
+        </tr>`;
+      }).join(``);
+      appState.resistors.forEach(function (_, idx) { renderTable11CellsOnly(idx); });
+    }
+
+    /* =========================================================================
+       1.2 Capacitors & Table 1-2
+       ========================================================================= */
+    function decodeCapCode(raw) {
+      const clean = String(raw || ``).trim();
+      const out = document.getElementById(`cap-code-result`);
+      if (!out) return null;
+      if (!/^\d{3}$/.test(clean)) {
+        out.textContent = `Enter 3 digits (e.g., 104 for 100 nF)`;
+        return null;
+      }
+      const d1 = parseInt(clean[0], 10);
+      const d2 = parseInt(clean[1], 10);
+      const exp = parseInt(clean[2], 10);
+      const pf = ((d1 * 10) + d2) * Math.pow(10, exp);
+      const nf = pf / 1000;
+      const uf = pf / 1000000;
+      out.textContent = `${nf >= 1 ? nf.toFixed(1) + ` nF` : pf + ` pF`} (${uf >= 0.001 ? uf.toFixed(3) + ` µF` : nf.toFixed(3) + ` nF`} / ${pf.toLocaleString()} pF)`;
+      return { pf: pf, nf: nf, uf: uf };
+    }
+
+    function applyDecodedCap() {
+      const codeEl = document.getElementById(`cap-code-input`);
+      const rowSel = document.getElementById(`apply-cap-row`);
+      if (!codeEl || !rowSel) return;
+      const res = decodeCapCode(codeEl.value);
+      if (!res) return;
+      const idx = parseInt(rowSel.value, 10);
+      if (res.uf >= 1) {
+        appState.capacitors[idx].unit = `uF`;
+        appState.capacitors[idx].trueVal = String(Number(res.uf.toFixed(3)));
+      } else if (res.nf >= 1) {
+        appState.capacitors[idx].unit = `nF`;
+        appState.capacitors[idx].trueVal = String(Number(res.nf.toFixed(2)));
+      } else {
+        appState.capacitors[idx].unit = `pF`;
+        appState.capacitors[idx].trueVal = String(res.pf);
+      }
+      renderTable12();
+      updateTelemetry();
+      scheduleSave();
+    }
+
+    function updateCapRow(idx, field, val) {
+      if (!appState.capacitors[idx]) return;
+      appState.capacitors[idx][field] = val;
+      const errEl = document.getElementById(`c-err-${idx}`);
+      if (errEl) {
+        const err = calcPctError(appState.capacitors[idx].trueVal, appState.capacitors[idx].measured);
+        errEl.textContent = err !== null ? `${err.toFixed(2)}%` : `—`;
+      }
+      updateTelemetry();
+      scheduleSave();
+    }
+
+    function renderTable12() {
+      const tbody = document.getElementById(`table-1-2-body`);
+      if (!tbody) return;
+      tbody.innerHTML = appState.capacitors.map(function (c, idx) {
+        const err = calcPctError(c.trueVal, c.measured);
+        return `<tr>
+          <td class="mono">${idx + 1}</td>
+          <td>
+            <select aria-label="Capacitor ${idx + 1} Unit" onchange="updateCapRow(${idx}, 'unit', this.value)">
+              <option value="pF" ${c.unit === `pF` ? `selected` : ``}>pF</option>
+              <option value="nF" ${c.unit === `nF` ? `selected` : ``}>nF</option>
+              <option value="uF" ${c.unit === `uF` ? `selected` : ``}>µF</option>
+            </select>
+          </td>
+          <td class="num"><input type="number" step="any" class="num-in" aria-label="Capacitor ${idx + 1} True Value" value="${escapeAttr(c.trueVal)}" oninput="updateCapRow(${idx}, 'trueVal', this.value)" placeholder="True"></td>
+          <td class="num"><input type="number" step="any" class="num-in" aria-label="Capacitor ${idx + 1} Measured Value" value="${escapeAttr(c.measured)}" oninput="updateCapRow(${idx}, 'measured', this.value)" placeholder="Measured"></td>
+          <td class="num mono" id="c-err-${idx}">${err !== null ? err.toFixed(2) + `%` : `—`}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    /* =========================================================================
+       1.3 DC Power Supply & DMM Range Explorer + Table 1-3
+       ========================================================================= */
+    function updateDmmRangeSim() {
+      const vEl = document.getElementById(`dmm-sim-v`);
+      const rEl = document.getElementById(`dmm-sim-range`);
+      const outEl = document.getElementById(`dmm-sim-readout`);
+      const noteEl = document.getElementById(`dmm-sim-note`);
+      if (!vEl || !rEl || !outEl || !noteEl) return;
+
+      const v = parseFloat(vEl.value);
+      const range = parseFloat(rEl.value);
+      if (!isFinite(v) || v < 0) {
+        outEl.textContent = `—`;
+        noteEl.textContent = `Enter a non-negative DC voltage.`;
+        return;
+      }
+
+      if (v > range) {
+        outEl.textContent = `OL (Overload)`;
+        outEl.style.color = `var(--error)`;
+        noteEl.textContent = `Voltage (${v.toFixed(2)} V) exceeds ${range} V full-scale range. Step up the DMM range.`;
+      } else {
+        outEl.style.color = `var(--on-surface)`;
+        if (range === 0.2) {
+          outEl.textContent = `${(v * 1000).toFixed(1)} mV`;
+        } else if (range === 2) {
+          outEl.textContent = `${v.toFixed(3)} V`;
+        } else if (range === 20) {
+          outEl.textContent = `${v.toFixed(2)} V`;
+        } else if (range === 200) {
+          outEl.textContent = `${v.toFixed(1)} V`;
+        } else {
+          outEl.textContent = `${v.toFixed(0)} V`;
+        }
+
+        const nextLower = range === 600 ? 200 : range === 200 ? 20 : range === 20 ? 2 : range === 2 ? 0.2 : 0;
+        if (nextLower > 0 && v < nextLower) {
+          noteEl.textContent = `Valid reading, but stepping down to ${nextLower < 1 ? (nextLower * 1000) + ` mV` : nextLower + ` V`} increases decimal resolution.`;
+        } else {
+          noteEl.textContent = `Optimal range: highest resolution without exceeding full scale.`;
+        }
+      }
+    }
+
+    function updateDcRow(idx, field, val) {
+      if (!appState.dcSupply[idx]) return;
+      appState.dcSupply[idx][field] = val;
+      const errEl = document.getElementById(`dc-err-${idx}`);
+      if (errEl) {
+        const err = calcPctError(appState.dcSupply[idx].supplyVal, appState.dcSupply[idx].measured);
+        errEl.textContent = err !== null ? `${err.toFixed(2)}%` : `—`;
+      }
+      updateTelemetry();
+      scheduleSave();
+    }
+
+    function renderTable13() {
+      const tbody = document.getElementById(`table-1-3-body`);
+      if (!tbody) return;
+      tbody.innerHTML = appState.dcSupply.map(function (d, idx) {
+        const err = calcPctError(d.supplyVal, d.measured);
+        return `<tr>
+          <td class="mono">${idx + 1}</td>
+          <td>
+            <select aria-label="Trial ${idx + 1} DMM Range" onchange="updateDcRow(${idx}, 'range', this.value)">
+              <option value="2 V" ${d.range === `2 V` ? `selected` : ``}>2 V</option>
+              <option value="20 V" ${d.range === `20 V` ? `selected` : ``}>20 V</option>
+              <option value="200 V" ${d.range === `200 V` ? `selected` : ``}>200 V</option>
+              <option value="Auto" ${d.range === `Auto` ? `selected` : ``}>Auto</option>
+            </select>
+          </td>
+          <td class="num"><input type="number" step="any" class="num-in" aria-label="Trial ${idx + 1} Supply Value" value="${escapeAttr(d.supplyVal)}" oninput="updateDcRow(${idx}, 'supplyVal', this.value)" placeholder="V"></td>
+          <td class="num"><input type="number" step="any" class="num-in" aria-label="Trial ${idx + 1} Measured Value" value="${escapeAttr(d.measured)}" oninput="updateDcRow(${idx}, 'measured', this.value)" placeholder="V"></td>
+          <td class="num mono" id="dc-err-${idx}">${err !== null ? err.toFixed(2) + `%` : `—`}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    /* =========================================================================
+       1.4 Function Generator & Oscilloscope Workbench + Table 1-4
+       ========================================================================= */
+    function syncFgFreqFromSlider(val) {
+      const numEl = document.getElementById(`fg-freq-num`);
+      if (numEl) numEl.value = val;
+      appState.scope.freq = parseFloat(val) || 1000;
+      renderScope();
+      updateTelemetry();
+      scheduleSave();
+    }
+    function syncFgFreqFromNumber(val) {
+      const v = Math.min(10000, Math.max(100, parseFloat(val) || 100));
+      const slEl = document.getElementById(`fg-freq-slider`);
+      if (slEl) slEl.value = v;
+      appState.scope.freq = v;
+      renderScope();
+      updateTelemetry();
+      scheduleSave();
+    }
+
+    function syncFgAmpFromSlider(val) {
+      const numEl = document.getElementById(`fg-amp-num`);
+      if (numEl) numEl.value = val;
+      appState.scope.amp = parseFloat(val) || 1;
+      renderScope();
+      updateTelemetry();
+      scheduleSave();
+    }
+    function syncFgAmpFromNumber(val) {
+      const v = Math.min(10, Math.max(0.2, parseFloat(val) || 0.2));
+      const slEl = document.getElementById(`fg-amp-slider`);
+      if (slEl) slEl.value = v;
+      appState.scope.amp = v;
+      renderScope();
+      updateTelemetry();
+      scheduleSave();
+    }
+
+    function syncFgOffsetFromSlider(val) {
+      const numEl = document.getElementById(`fg-offset-num`);
+      if (numEl) numEl.value = val;
+      appState.scope.offset = parseFloat(val) || 0;
+      renderScope();
+      scheduleSave();
+    }
+    function syncFgOffsetFromNumber(val) {
+      const v = Math.min(5, Math.max(-5, parseFloat(val) || 0));
+      const slEl = document.getElementById(`fg-offset-slider`);
+      if (slEl) slEl.value = v;
+      appState.scope.offset = v;
+      renderScope();
+      scheduleSave();
+    }
+
+    function updateScopeFromControls() {
+      const waveEl = document.getElementById(`fg-wave`);
+      const coupEl = document.getElementById(`scope-coupling`);
+      const tbEl = document.getElementById(`scope-timebase`);
+      const vdivEl = document.getElementById(`scope-vdiv`);
+      if (waveEl) appState.scope.wave = waveEl.value;
+      if (coupEl) appState.scope.coupling = coupEl.value;
+      if (tbEl) appState.scope.timebase = parseFloat(tbEl.value);
+      if (vdivEl) appState.scope.vdiv = parseFloat(vdivEl.value);
+      renderScope();
+      updateTelemetry();
+      scheduleSave();
+    }
+
+    function syncScopeControlValues() {
+      const s = appState.scope;
+      const setVal = function (id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal(`fg-wave`, s.wave);
+      setVal(`scope-coupling`, s.coupling);
+      setVal(`fg-freq-slider`, s.freq);
+      setVal(`fg-freq-num`, s.freq);
+      setVal(`fg-amp-slider`, s.amp);
+      setVal(`fg-amp-num`, s.amp);
+      setVal(`fg-offset-slider`, s.offset);
+      setVal(`fg-offset-num`, s.offset);
+      setVal(`scope-timebase`, String(s.timebase));
+      setVal(`scope-vdiv`, String(s.vdiv));
+    }
+
+    function renderScope() {
+      const svg = document.getElementById(`scope-svg`);
+      if (!svg) return;
+      const s = appState.scope;
+      const W = 600, H = 320;
+      const cols = 10, rows = 8;
+      const dx = W / cols, dy = H / rows;
+
+      let grid = ``;
+      for (let c = 1; c < cols; c++) {
+        const x = c * dx;
+        grid += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${c === 5 ? `var(--scope-axis)` : `var(--scope-grid)`}" stroke-width="${c === 5 ? 1.5 : 1}"/>`;
+      }
+      for (let r = 1; r < rows; r++) {
+        const y = r * dy;
+        grid += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${r === 4 ? `var(--scope-axis)` : `var(--scope-grid)`}" stroke-width="${r === 4 ? 1.5 : 1}"/>`;
+      }
+
+      /* Sample waveform across 10 * timebase seconds */
+      const totalTime = cols * s.timebase;
+      const activeOffset = s.coupling === `AC` ? 0 : s.offset;
+      const points = [];
+      const samples = 240;
+      for (let i = 0; i <= samples; i++) {
+        const t = (i / samples) * totalTime;
+        const phase = (t * s.freq) % 1;
+        let norm = 0;
+        if (s.wave === `sine`) {
+          norm = Math.sin(2 * Math.PI * t * s.freq);
+        } else if (s.wave === `square`) {
+          norm = phase < 0.5 ? 1 : -1;
+        } else {
+          /* Triangle wave */
+          norm = phase < 0.25 ? (4 * phase) : phase < 0.75 ? (2 - 4 * phase) : (4 * phase - 4);
+        }
+        const volts = activeOffset + s.amp * norm;
+        const px = (i / samples) * W;
+        const py = (H / 2) - (volts / s.vdiv) * dy;
+        const clampedY = Math.max(2, Math.min(H - 2, py));
+        points.push(`${px.toFixed(1)},${clampedY.toFixed(1)}`);
+      }
+
+      /* Period marker bar across first cycle */
+      const periodSec = 1 / s.freq;
+      const periodPx = (periodSec / totalTime) * W;
+      let markerSvg = ``;
+      if (periodPx >= 18 && periodPx <= W) {
+        markerSvg = `
+          <line x1="0" y1="24" x2="${periodPx.toFixed(1)}" y2="24" stroke="var(--scope-trace-secondary)" stroke-width="1.5"/>
+          <line x1="${periodPx.toFixed(1)}" y1="18" x2="${periodPx.toFixed(1)}" y2="30" stroke="var(--scope-trace-secondary)" stroke-width="1.5"/>
+          <text x="${Math.min(periodPx / 2, W - 40).toFixed(1)}" y="16" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--scope-trace-secondary)">T = ${(periodSec / s.timebase).toFixed(2)} div</text>
+        `;
+      }
+
+      svg.innerHTML = `${grid}
+        <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="none" stroke="var(--scope-grid)" stroke-width="1"/>
+        <polyline points="${points.join(` `)}" fill="none" stroke="var(--scope-trace)" stroke-width="2.2" stroke-linejoin="round"/>
+        ${markerSvg}`;
+
+      const chEl = document.getElementById(`scope-ch-label`);
+      const tbEl = document.getElementById(`scope-tb-label`);
+      const cpEl = document.getElementById(`scope-coupling-label`);
+      const pEl = document.getElementById(`scope-period-out`);
+      const fEl = document.getElementById(`scope-freq-out`);
+      const aEl = document.getElementById(`scope-amp-out`);
+      const vppEl = document.getElementById(`scope-vpp-out`);
+
+      if (chEl) chEl.textContent = `${s.vdiv.toFixed(1)} V/div`;
+      if (tbEl) tbEl.textContent = s.timebase < 0.001 ? `${(s.timebase * 1e6).toFixed(0)} µs/div` : `${(s.timebase * 1000).toFixed(1)} ms/div`;
+      if (cpEl) cpEl.textContent = s.coupling;
+      if (pEl) pEl.textContent = formatPeriod(periodSec);
+      if (fEl) fEl.textContent = formatFreq(s.freq);
+      if (aEl) aEl.textContent = `${s.amp.toFixed(2)} V`;
+      if (vppEl) vppEl.textContent = `${(s.amp * 2).toFixed(2)} V`;
+    }
+
+    function captureScopeToTable() {
+      const s = appState.scope;
+      appState.table14.freqSet = String(s.freq);
+      appState.table14.freqMeas = String(s.freq.toFixed(1));
+      appState.table14.ampSet = String(s.amp.toFixed(2));
+      appState.table14.ampMeas = String(s.amp.toFixed(2));
+      renderTable14();
+      updateTelemetry();
+      scheduleSave();
+      setNotice(`Captured ${formatFreq(s.freq)} / ${s.amp.toFixed(2)} Vpk from Oscilloscope to Table 1-4.`, `notice--success`);
+    }
+
+    function updateTable14(field, val) {
+      appState.table14[field] = val;
+      const fErrEl = document.getElementById(`fg-freq-diff`);
+      const aErrEl = document.getElementById(`fg-amp-diff`);
+      if (fErrEl) {
+        const e = calcPctError(appState.table14.freqSet, appState.table14.freqMeas);
+        fErrEl.textContent = e !== null ? `${e.toFixed(2)}%` : `—`;
+      }
+      if (aErrEl) {
+        const e = calcPctError(appState.table14.ampSet, appState.table14.ampMeas);
+        aErrEl.textContent = e !== null ? `${e.toFixed(2)}%` : `—`;
+      }
+      updateTelemetry();
+      scheduleSave();
+    }
+
+    function renderTable14() {
+      const tbody = document.getElementById(`table-1-4-body`);
+      if (!tbody) return;
+      const t = appState.table14;
+      const fErr = calcPctError(t.freqSet, t.freqMeas);
+      const aErr = calcPctError(t.ampSet, t.ampMeas);
+      tbody.innerHTML = `
+        <tr>
+          <td><strong>Frequency (Hz)</strong></td>
+          <td class="num"><input type="number" step="any" class="num-in" aria-label="Function Generator Frequency" value="${escapeAttr(t.freqSet)}" oninput="updateTable14('freqSet', this.value)" placeholder="Hz"></td>
+          <td class="num"><input type="number" step="any" class="num-in" aria-label="Oscilloscope Measured Frequency" value="${escapeAttr(t.freqMeas)}" oninput="updateTable14('freqMeas', this.value)" placeholder="Hz"></td>
+          <td class="num mono" id="fg-freq-diff">${fErr !== null ? fErr.toFixed(2) + `%` : `—`}</td>
+        </tr>
+        <tr>
+          <td><strong>Amplitude (V<sub>pk</sub>)</strong></td>
+          <td class="num"><input type="number" step="any" class="num-in" aria-label="Function Generator Amplitude" value="${escapeAttr(t.ampSet)}" oninput="updateTable14('ampSet', this.value)" placeholder="V"></td>
+          <td class="num"><input type="number" step="any" class="num-in" aria-label="Oscilloscope Measured Amplitude" value="${escapeAttr(t.ampMeas)}" oninput="updateTable14('ampMeas', this.value)" placeholder="V"></td>
+          <td class="num mono" id="fg-amp-diff">${aErr !== null ? aErr.toFixed(2) + `%` : `—`}</td>
+        </tr>
+      `;
+    }
+
+    /* =========================================================================
+       2. Confirmation of Ohm's Law (Table 1-5, Regression, SVG Plot)
+       ========================================================================= */
+    function simulateOhmsSweep() {
+      const sel = document.getElementById(`sim-resistor-ohms`);
+      if (!sel) return;
+      const nomR = parseFloat(sel.value) || 470;
+      const nextCurrents = [];
+      for (let v = 1; v <= 10; v++) {
+        /* Deterministic subtle instrument jitter (±0.4%) */
+        const jitter = 1 + (((v * 7) % 5) - 2) * 0.002;
+        const mA = (v / (nomR * jitter)) * 1000;
+        nextCurrents.push(mA.toFixed(2));
+      }
+      appState.ohmsCurrents = nextCurrents;
+      renderTable15();
+      renderOhmsAnalysis();
+      updateTelemetry();
+      scheduleSave();
+      setNotice(`Simulated NI ELVIS III 1–10 V sweep for a ${nomR} Ω resistor.`, `notice--success`);
+    }
+
+    function setSelectedOhmsRow(idx) {
+      appState.ohmsSelectedRow = parseInt(idx, 10) || 0;
+      const sel = document.getElementById(`sample-calc-select`);
+      if (sel) sel.value = String(appState.ohmsSelectedRow);
+      for (let i = 0; i < 10; i++) {
+        const tr = document.getElementById(`t15-row-${i}`);
+        if (tr) {
+          tr.classList.toggle(`is-selected`, i === appState.ohmsSelectedRow);
+        }
+      }
+      renderSampleCalculation();
+      scheduleSave();
+    }
+
+    function updateOhmsCurrent(idx, val) {
+      appState.ohmsCurrents[idx] = val;
+      const v = idx + 1;
+      const mA = parseFloat(val);
+      const aEl = document.getElementById(`t15-amps-${idx}`);
+      const rEl = document.getElementById(`t15-res-${idx}`);
+      if (aEl && rEl) {
+        if (isFinite(mA) && mA > 0) {
+          const amps = mA / 1000;
+          aEl.textContent = amps.toFixed(5);
+          rEl.textContent = (v / amps).toFixed(2);
+        } else {
+          aEl.textContent = `—`;
+          rEl.textContent = `—`;
+        }
+      }
+      renderSampleCalculation();
+      renderOhmsAnalysis();
+      updateTelemetry();
+      scheduleSave();
+    }
+
+    function renderTable15() {
+      const tbody = document.getElementById(`table-1-5-body`);
+      if (!tbody) return;
+      const rows = [];
+      for (let i = 0; i < 10; i++) {
+        const v = i + 1;
+        const mAStr = appState.ohmsCurrents[i] || ``;
+        const mA = parseFloat(mAStr);
+        const valid = isFinite(mA) && mA > 0;
+        const amps = valid ? (mA / 1000).toFixed(5) : `—`;
+        const res = valid ? (v / (mA / 1000)).toFixed(2) : `—`;
+        const isSel = i === appState.ohmsSelectedRow;
+        rows.push(`
+          <tr id="t15-row-${i}" class="${isSel ? `is-selected` : ``}" onclick="setSelectedOhmsRow(${i})">
+            <td class="mono">#${i + 1}</td>
+            <td class="num mono">${v}.0</td>
+            <td class="num">
+              <input type="number" step="any" min="0" class="num-in" aria-label="Current IR at ${v}V in mA" value="${escapeAttr(mAStr)}" oninput="updateOhmsCurrent(${i}, this.value)" onclick="event.stopPropagation()" placeholder="mA">
+            </td>
+            <td class="num mono" id="t15-amps-${i}">${amps}</td>
+            <td class="num mono" id="t15-res-${i}">${res}</td>
+          </tr>
+        `);
+      }
+      tbody.innerHTML = rows.join(``);
+      const sel = document.getElementById(`sample-calc-select`);
+      if (sel) sel.value = String(appState.ohmsSelectedRow);
+    }
+
+    function renderSampleCalculation() {
+      const out = document.getElementById(`sample-calc-output`);
+      const circVs = document.getElementById(`circuit-vs-label`);
+      const circIr = document.getElementById(`circuit-ir-label`);
+      if (!out) return;
+
+      const idx = appState.ohmsSelectedRow;
+      const v = idx + 1;
+      const mA = parseFloat(appState.ohmsCurrents[idx]);
+      if (circVs) circVs.textContent = `${v}.0 V`;
+
+      if (!isFinite(mA) || mA <= 0) {
+        out.textContent = `Reading #${idx + 1} (VR = ${v} V): Enter a positive current IR (mA) in Table 1-5 to compute R = VR / IR.`;
+        if (circIr) circIr.textContent = `IR (mA)`;
+        return;
+      }
+      const amps = mA / 1000;
+      const r = v / amps;
+      out.textContent = `R = VR / IR = ${v} V / ${mA.toFixed(2)} mA = ${v} V / ${amps.toFixed(5)} A = ${r.toFixed(2)} Ω`;
+      if (circIr) circIr.textContent = `${mA.toFixed(2)} mA`;
+    }
+
+    function computeOhmsRegression() {
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const v = i + 1;
+        const mA = parseFloat(appState.ohmsCurrents[i]);
+        if (isFinite(mA) && mA > 0) {
+          pts.push({ v: v, mA: mA, amps: mA / 1000, r: v / (mA / 1000) });
+        }
+      }
+      if (pts.length < 2) return null;
+
+      const n = pts.length;
+      let sumX = 0, sumY = 0, sumXX = 0, sumXY = 0, sumR = 0;
+      pts.forEach(function (p) {
+        sumX += p.amps;
+        sumY += p.v;
+        sumXX += p.amps * p.amps;
+        sumXY += p.amps * p.v;
+        sumR += p.r;
+      });
+      const denom = (n * sumXX) - (sumX * sumX);
+      if (Math.abs(denom) < 1e-12) return null;
+
+      const slopeOhms = ((n * sumXY) - (sumX * sumY)) / denom;
+      const interceptV = (sumY - slopeOhms * sumX) / n;
+      const meanY = sumY / n;
+      let ssTot = 0, ssRes = 0;
+      pts.forEach(function (p) {
+        const pred = slopeOhms * p.amps + interceptV;
+        ssTot += Math.pow(p.v - meanY, 2);
+        ssRes += Math.pow(p.v - pred, 2);
+      });
+      const r2 = ssTot > 0 ? (1 - ssRes / ssTot) : 1;
+      const meanR = sumR / n;
+      const varianceR = pts.reduce(function (acc, p) { return acc + Math.pow(p.r - meanR, 2); }, 0) / n;
+      const stdR = Math.sqrt(varianceR);
+
+      return { pts: pts, rSlope: slopeOhms, interceptV: interceptV, r2: r2, meanR: meanR, stdR: stdR };
+    }
+
+    function renderOhmsAnalysis() {
+      const reg = computeOhmsRegression();
+      const slopeEl = document.getElementById(`slope-r-value`);
+      const eqEl = document.getElementById(`slope-equation-text`);
+      const meanEl = document.getElementById(`mean-r-value`);
+      const stdEl = document.getElementById(`std-r-text`);
+      const r2El = document.getElementById(`r2-value`);
+      const verEl = document.getElementById(`linearity-verdict`);
+      const autoBox = document.getElementById(`ohms-auto-verdict`);
+      const autoTxt = document.getElementById(`ohms-auto-verdict-text`);
+      const circR = document.getElementById(`circuit-r-label`);
+
+      if (!reg) {
+        if (slopeEl) slopeEl.textContent = `—`;
+        if (eqEl) eqEl.textContent = `Need at least 2 valid readings`;
+        if (meanEl) meanEl.textContent = `—`;
+        if (stdEl) stdEl.textContent = `Std Dev: —`;
+        if (r2El) r2El.textContent = `—`;
+        if (verEl) verEl.textContent = `Enter at least 2 current readings.`;
+        if (autoBox && autoTxt) {
+          autoBox.className = `notice`;
+          autoTxt.textContent = `Waiting for at least 2 valid readings in Table 1-5 to evaluate linearity.`;
+        }
+        if (circR) circR.textContent = `R`;
+        renderOhmsChart(null);
+        return;
+      }
+
+      if (slopeEl) slopeEl.textContent = `${reg.rSlope.toFixed(2)} Ω`;
+      if (eqEl) eqEl.textContent = `VR = ${reg.rSlope.toFixed(1)}·IR(A) ${reg.interceptV >= 0 ? `+` : `-`} ${Math.abs(reg.interceptV).toFixed(3)} V`;
+      if (meanEl) meanEl.textContent = `${reg.meanR.toFixed(2)} Ω`;
+      if (stdEl) stdEl.textContent = `Std Dev: ±${reg.stdR.toFixed(2)} Ω (n = ${reg.pts.length})`;
+      if (r2El) r2El.textContent = reg.r2.toFixed(5);
+      if (circR) circR.textContent = `${Math.round(reg.rSlope)} Ω`;
+
+      const isLinear = reg.r2 >= 0.99;
+      if (verEl) verEl.textContent = isLinear ? `Strong linearity (R² ≥ 0.99)` : `Non-linear deviation detected`;
+      if (autoBox && autoTxt) {
+        autoBox.className = isLinear ? `notice notice--success` : `notice notice--error`;
+        autoTxt.textContent = isLinear
+          ? `Confirmed: VR vs. IR is linear (R² = ${reg.r2.toFixed(5)}), yielding constant resistance R_slope = ${reg.rSlope.toFixed(2)} Ω (Mean R = ${reg.meanR.toFixed(2)} Ω), confirming Ohm's Law.`
+          : `Deviation: R² = ${reg.r2.toFixed(4)} falls below 0.99. Re-check current measurements in Table 1-5 for unit or contact errors.`;
+      }
+
+      renderOhmsChart(reg);
+    }
+
+    function renderOhmsChart(reg) {
+      const svg = document.getElementById(`ohm-chart-svg`);
+      if (!svg) return;
+      const W = 680, H = 340;
+      const padL = 62, padR = 24, padT = 20, padB = 48;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxV = 10;
+      let maxMA = 25;
+      if (reg && reg.pts.length > 0) {
+        const peakMA = Math.max.apply(null, reg.pts.map(function (p) { return p.mA; }));
+        maxMA = Math.ceil((peakMA * 1.12) / 5) * 5;
+        if (maxMA < 5) maxMA = 5;
+      }
+
+      const xScale = function (mA) { return padL + (mA / maxMA) * plotW; };
+      const yScale = function (v) { return padT + plotH - (v / maxV) * plotH; };
+
+      let out = ``;
+      /* Horizontal gridlines (0 to 10 V) */
+      for (let v = 0; v <= 10; v += 2) {
+        const y = yScale(v);
+        out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${v === 0 ? `var(--outline)` : `var(--outline-variant)`}" stroke-width="1"/>`;
+        out += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface-variant)">${v}</text>`;
+      }
+
+      /* Vertical gridlines (5 steps) */
+      for (let k = 0; k <= 5; k++) {
+        const mVal = (maxMA / 5) * k;
+        const x = xScale(mVal);
+        out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="${k === 0 ? `var(--outline)` : `var(--outline-variant)`}" stroke-width="1"/>`;
+        out += `<text x="${x}" y="${padT + plotH + 18}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface-variant)">${mVal.toFixed(1)}</text>`;
+      }
+
+      /* Axis titles */
+      out += `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface-variant)">CURRENT IR (mA)</text>`;
+      out += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" transform="rotate(-90 16 ${padT + plotH / 2})" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--on-surface-variant)">VOLTAGE VR (V)</text>`;
+
+      if (!reg) {
+        out += `<text x="${padL + plotW / 2}" y="${padT + plotH / 2}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="var(--on-surface-variant)">Enter at least 2 current readings in Table 1-5 to plot VR vs. IR</text>`;
+        svg.innerHTML = out;
+        return;
+      }
+
+      /* Regression line from mA=0 to maxMA */
+      const y0 = reg.interceptV;
+      const yMax = reg.rSlope * (maxMA / 1000) + reg.interceptV;
+      out += `<line x1="${xScale(0)}" y1="${yScale(y0)}" x2="${xScale(maxMA)}" y2="${yScale(yMax)}" stroke="var(--data-1)" stroke-width="2"/>`;
+
+      /* Data points */
+      reg.pts.forEach(function (p) {
+        const cx = xScale(p.mA);
+        const cy = yScale(p.v);
+        out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="var(--on-surface)" stroke="var(--background)" stroke-width="1.5" style="cursor:pointer;" onmouseenter="showChartTip(event, ${p.v}, ${p.mA}, ${p.r})" onmouseleave="hideChartTip()" onclick="setSelectedOhmsRow(${p.v - 1})"/>`;
+      });
+
+      svg.innerHTML = out;
+    }
+
+    function showChartTip(evt, v, mA, r) {
+      const tip = document.getElementById(`ohm-chart-tooltip`);
+      const wrap = document.querySelector(`.chart-wrap`);
+      if (!tip || !wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      tip.textContent = `VR=${v}V · IR=${mA.toFixed(2)}mA · R=${r.toFixed(1)}Ω`;
+      tip.style.display = `block`;
+      tip.style.left = `${Math.min(rect.width - 210, Math.max(8, evt.clientX - rect.left + 12))}px`;
+      tip.style.top = `${Math.max(8, evt.clientY - rect.top - 28)}px`;
+    }
+
+    function hideChartTip() {
+      const tip = document.getElementById(`ohm-chart-tooltip`);
+      if (tip) tip.style.display = `none`;
+    }
+
+    function updateConclusionText(val) {
+      appState.conclusion = val;
+      scheduleSave();
+    }
+
+    /* =========================================================================
+       Summary KPIs
+       ========================================================================= */
+    function updateTelemetry() {
+      let tablesDone = 0;
+      const t11Done = appState.resistors.some(function (r) { return r.trueVal !== `` && r.measured !== ``; });
+      const t12Done = appState.capacitors.some(function (c) { return c.trueVal !== `` && c.measured !== ``; });
+      const t13Done = appState.dcSupply.some(function (d) { return d.supplyVal !== `` && d.measured !== ``; });
+      const t14Done = appState.table14.freqMeas !== `` || appState.table14.ampMeas !== ``;
+      const t15Count = appState.ohmsCurrents.filter(function (c) { return parseFloat(c) > 0; }).length;
+      const t15Done = t15Count >= 2;
+      if (t11Done) tablesDone++;
+      if (t12Done) tablesDone++;
+      if (t13Done) tablesDone++;
+      if (t14Done) tablesDone++;
+      if (t15Done) tablesDone++;
+
+      const compEl = document.getElementById(`kpi-completion`);
+      if (compEl) compEl.textContent = `${tablesDone} / 5`;
+
+      /* Avg error across Tables 1-1..1-3 */
+      const errs = [];
+      appState.resistors.forEach(function (r) {
+        const e = calcPctError(r.trueVal, r.measured);
+        if (e !== null) errs.push(e);
+      });
+      appState.capacitors.forEach(function (c) {
+        const e = calcPctError(c.trueVal, c.measured);
+        if (e !== null) errs.push(e);
+      });
+      appState.dcSupply.forEach(function (d) {
+        const e = calcPctError(d.supplyVal, d.measured);
+        if (e !== null) errs.push(e);
+      });
+      const avgErrEl = document.getElementById(`kpi-avg-error`);
+      if (avgErrEl) {
+        if (errs.length > 0) {
+          const avg = errs.reduce(function (a, b) { return a + b; }, 0) / errs.length;
+          avgErrEl.textContent = `${avg.toFixed(2)}%`;
+        } else {
+          avgErrEl.textContent = `—`;
+        }
+      }
+
+      /* Scope KPI */
+      const scEl = document.getElementById(`kpi-scope`);
+      const scSubEl = document.getElementById(`kpi-scope-sub`);
+      if (scEl) scEl.textContent = formatFreq(appState.scope.freq);
+      if (scSubEl) scSubEl.textContent = `Vpk ${appState.scope.amp.toFixed(2)} V · ${(appState.scope.amp / appState.scope.vdiv).toFixed(1)} div`;
+
+      /* Ohm's Law KPI */
+      const reg = computeOhmsRegression();
+      const rSlEl = document.getElementById(`kpi-r-slope`);
+      const r2SubEl = document.getElementById(`kpi-r-squared`);
+      if (rSlEl && r2SubEl) {
+        if (reg) {
+          rSlEl.textContent = formatOhms(reg.rSlope);
+          r2SubEl.textContent = `Linear fit R² = ${reg.r2.toFixed(4)}`;
+        } else {
+          rSlEl.textContent = `—`;
+          r2SubEl.textContent = `Need ≥ 2 Table 1-5 readings`;
+        }
+      }
+    }
+
+    function renderAll() {
+      renderRoster();
+      renderDecoderVisual();
+      renderTable11();
+      renderTable12();
+      renderTable13();
+      syncScopeControlValues();
+      renderScope();
+      renderTable14();
+      renderTable15();
+      renderSampleCalculation();
+      renderOhmsAnalysis();
+      const concEl = document.getElementById(`ohms-conclusion`);
+      if (concEl) concEl.value = appState.conclusion || ``;
+      updateDmmRangeSim();
+      updateTelemetry();
+    }
+
+    /* =========================================================================
+       Initialization
+       ========================================================================= */
+    async function initApp() {
+      populateBandSelects();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && Array.isArray(saved.resistors)) {
+            appState = saved;
+            setNotice(`Restored your saved Lab 1 worksheet measurements.`, `notice--success`);
+          }
+        }
+      } catch (err) {
+        /* Fallback to default preset */
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
